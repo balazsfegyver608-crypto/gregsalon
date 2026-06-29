@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greg Salon — Férfi Fodrászat &amp; Borbély, Miskolc</title>
+<meta name="description" content="Greg Salon — Férfi fodrászat, borbély, masszázs és kozmetika Miskolc belvárosában. Hajvágás, szakállápolás, borotválás. Foglalj időpontot!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f0e11;
+    --charcoal:#1c1b1f;
+    --surface:#262430;
+    --surface-2:#2f2c39;
+    --gold:#c89b4a;
+    --gold-soft:#dab66e;
+    --gold-dim:#8a6f3c;
+    --cream:#f5f0e6;
+    --cream-dim:#cfc6b6;
+    --grey:#9a96a0;
+    --line:rgba(245,240,230,0.12);
+    --line-gold:rgba(200,155,74,0.35);
+
+    --display:'Fraunces', serif;
+    --body:'Manrope', sans-serif;
+
+    --container: 1140px;
+    --radius: 2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%;display:block;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .container{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Utility / typography ---------- */
+  .eyebrow{
+    font-family:var(--body);
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;
+    height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--cream);
+  }
+
+  .lead{
+    color:var(--cream-dim);
+    font-size:1.05rem;
+    max-width:46ch;
+  }
+
+  /* ---------- Moustache divider (signature element) ---------- */
+  .moustache-rule{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto;
+    opacity:0.85;
+  }
+  .moustache-rule svg{width:64px;height:28px;}
+  .moustache-rule path{fill:var(--gold);}
+
+  /* ---------- Header / Nav ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(15,14,17,0.0);
+    backdrop-filter:none;
+    transition:background 0.35s ease, backdrop-filter 0.35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(15,14,17,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:78px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:var(--display);
+    font-size:1.25rem;
+    letter-spacing:0.04em;
+    color:var(--cream);
+  }
+  .brand img{height:40px;width:40px;border-radius:50%;object-fit:cover;}
+  .brand .sub{
+    display:block;
+    font-family:var(--body);
+    font-size:0.58rem;
+    letter-spacing:0.28em;
+    color:var(--gold);
+    font-weight:700;
+    margin-top:1px;
+  }
+
+  nav.links{
+    display:flex;
+    gap:34px;
+    font-size:0.88rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  nav.links a{
+    position:relative;
+    color:var(--cream-dim);
+    transition:color .25s ease;
+    padding:6px 0;
+  }
+  nav.links a:hover, nav.links a:focus-visible{color:var(--cream);}
+  nav.links a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--gold);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--gold);
+    color:var(--ink);
+    font-weight:700;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    padding:13px 26px;
+    border-radius:1px;
+    border:1px solid var(--gold);
+    transition:background .25s ease, color .25s ease, transform .2s ease;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn:hover{background:transparent;color:var(--gold);}
+  .btn:active{transform:scale(0.97);}
+  .btn-outline{
+    background:transparent;
+    color:var(--cream);
+    border:1px solid var(--line-gold);
+  }
+  .btn-outline:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+
+  .nav-cta{display:none;}
+  @media (min-width:880px){.nav-cta{display:inline-flex;}}
+
+  .burger{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    background:none;border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .burger span{width:24px;height:2px;background:var(--cream);display:block;transition:transform .3s ease, opacity .3s ease;}
+  @media (min-width:880px){.burger{display:none;}}
+
+  nav.links{display:none;}
+  @media (min-width:880px){nav.links{display:flex;}}
+
+  /* Mobile menu */
+  .mobile-menu{
+    position:fixed;
+    inset:0;
+    background:var(--ink);
+    z-index:99;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    transform:translateY(-100%);
+    transition:transform .4s cubic-bezier(.7,0,.3,1);
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{
+    font-family:var(--display);
+    font-size:1.7rem;
+    color:var(--cream);
+  }
+  .mobile-menu .btn{margin-top:10px;}
+  .mobile-close{
+    position:absolute;
+    top:26px;right:28px;
+    background:none;border:none;
+    color:var(--cream);
+    font-size:1.8rem;
+    cursor:pointer;
+    line-height:1;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:110px;
+    padding-bottom:80px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,155,74,0.10), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--charcoal) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(245,240,230,0.025) 0 1px, transparent 1px 80px);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:50px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  @media (min-width:980px){
+    .hero-grid{grid-template-columns:1.1fr 0.9fr;}
+  }
+
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid var(--line-gold);
+    border-radius:30px;
+    padding:7px 16px 7px 8px;
+    font-size:0.78rem;
+    color:var(--gold-soft);
+    margin-bottom:28px;
+    background:rgba(200,155,74,0.06);
+  }
+  .hero-badge .stars{color:var(--gold);letter-spacing:1px;}
+
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.4rem);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+    font-weight:500;
+  }
+
+  .hero .lead{font-size:1.12rem;margin-bottom:36px;}
+
+  .hero-ctas{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:46px;
+  }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    font-size:0.86rem;
+    color:var(--grey);
+  }
+  .hero-meta div{display:flex;align-items:center;gap:9px;}
+  .hero-meta svg{width:16px;height:16px;flex-shrink:0;color:var(--gold);}
+
+  /* Hero visual: barber pole card stack */
+  .hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:34px;
+    width:100%;
+    max-width:380px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .hero-card::before{
+    content:"";
+    position:absolute;
+    top:-1px;left:-1px;right:-1px;
+    height:3px;
+    background:linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+  }
+  .hero-logo-ring{
+    width:88px;height:88px;
+    border-radius:50%;
+    background:var(--ink);
+    border:1px solid var(--line-gold);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 22px;
+    overflow:hidden;
+  }
+  .hero-logo-ring img{width:100%;height:100%;object-fit:cover;}
+  .hero-card-title{
+    font-family:var(--display);
+    text-align:center;
+    font-size:1.3rem;
+    margin-bottom:6px;
+  }
+  .hero-card-sub{
+    text-align:center;
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:26px;
+  }
+  .hero-stat-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:0.9rem;
+  }
+  .hero-stat-row:last-child{border-bottom:1px solid var(--line);}
+  .hero-stat-row span:first-child{color:var(--grey);}
+  .hero-stat-row span:last-child{color:var(--cream);font-weight:600;}
+
+  .hero-open-tag{
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:0.82rem;
+    color:var(--gold-soft);
+  }
+  .dot-live{
+    width:7px;height:7px;border-radius:50%;
+    background:#7fbf6b;
+    box-shadow:0 0 0 0 rgba(127,191,107,0.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(127,191,107,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(127,191,107,0);}
+    100%{box-shadow:0 0 0 0 rgba(127,191,107,0);}
+  }
+
+  /* ---------- Section shells ---------- */
+  section{padding:110px 0;position:relative;}
+  .section-head{
+    text-align:center;
+    max-width:620px;
+    margin:0 auto 64px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.8rem);
+    margin:18px 0 16px;
+  }
+  .section-head p{color:var(--cream-dim);}
+
+  .section-light{
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .section-light .eyebrow{color:var(--gold-dim);}
+  .section-light h2{color:var(--ink);}
+  .section-light .section-head p{color:#5b5648;}
+  .section-light .moustache-rule path{fill:var(--gold-dim);}
+
+  /* ---------- Services ---------- */
+  .services-tabs{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:50px;
+  }
+  .tab-btn{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--cream-dim);
+    font-family:var(--body);
+    font-weight:600;
+    font-size:0.85rem;
+    padding:10px 22px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .tab-btn.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--ink);
+  }
+  .tab-btn:hover:not(.active){border-color:var(--line-gold);color:var(--cream);}
+
+  .price-panel{display:none;}
+  .price-panel.active{display:block;animation:fadeUp .4s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .price-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (min-width:760px){
+    .price-grid{grid-template-columns:1fr 1fr;}
+  }
+  .price-row{
+    background:var(--charcoal);
+    padding:22px 26px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+  }
+  .price-row .name{
+    font-weight:600;
+    font-size:1rem;
+    color:var(--cream);
+  }
+  .price-row .desc{
+    display:block;
+    font-size:0.8rem;
+    color:var(--grey);
+    margin-top:3px;
+    font-weight:400;
+  }
+  .price-row .price{
+    font-family:var(--display);
+    font-size:1.15rem;
+    color:var(--gold-soft);
+    white-space:nowrap;
+  }
+
+  .price-subhead{
+    grid-column:1/-1;
+    background:var(--ink);
+    padding:14px 26px;
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+
+  .price-note{
+    text-align:center;
+    margin-top:34px;
+    color:var(--grey);
+    font-size:0.88rem;
+  }
+
+  /* ---------- Why us / features ---------- */
+  .features{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (min-width:700px){
+    .features{grid-template-columns:repeat(3,1fr);}
+  }
+  .feature{
+    background:var(--charcoal);
+    padding:42px 32px;
+  }
+  .feature .num{
+    font-family:var(--display);
+    color:var(--gold);
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .feature h3{font-size:1.2rem;margin-bottom:10px;}
+  .feature p{color:var(--cream-dim);font-size:0.92rem;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-wrap{
+    border:1px dashed var(--line-gold);
+    border-radius:4px;
+    padding:90px 32px;
+    text-align:center;
+    background:
+      repeating-linear-gradient(135deg, rgba(200,155,74,0.04) 0px, rgba(200,155,74,0.04) 2px, transparent 2px, transparent 18px);
+  }
+  .gallery-wrap .moustache-rule{margin-bottom:26px;}
+  .gallery-wrap h3{
+    font-size:1.6rem;
+    margin-bottom:12px;
+  }
+  .gallery-wrap p{
+    color:var(--cream-dim);
+    max-width:420px;
+    margin:0 auto 28px;
+  }
+  .gallery-grid-preview{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    max-width:520px;
+    margin:0 auto 36px;
+  }
+  @media (max-width:560px){
+    .gallery-grid-preview{grid-template-columns:repeat(4,1fr);gap:6px;}
+  }
+  .ph-tile{
+    aspect-ratio:1;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:2px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--line-gold);
+  }
+  .ph-tile svg{width:22px;height:22px;}
+
+  /* ---------- Testimonials ---------- */
+  .reviews-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:50px;
+  }
+  .rating-summary{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .rating-num{
+    font-family:var(--display);
+    font-size:3rem;
+    color:var(--gold);
+    line-height:1;
+  }
+  .rating-stars{color:var(--gold);font-size:1.1rem;letter-spacing:2px;}
+  .rating-sub{color:var(--grey);font-size:0.85rem;margin-top:4px;}
+
+  .reviews-track{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  @media (min-width:720px){
+    .reviews-track{grid-template-columns:repeat(3,1fr);}
+  }
+  .review-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:30px 26px;
+    border-radius:3px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .review-stars{color:var(--gold);letter-spacing:2px;font-size:0.95rem;}
+  .review-text{
+    color:var(--cream-dim);
+    font-size:0.95rem;
+    flex-grow:1;
+  }
+  .review-author{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-top:1px solid var(--line);
+    padding-top:16px;
+  }
+  .review-avatar{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--ink);
+    border:1px solid var(--line-gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);
+    color:var(--gold);
+    font-size:0.95rem;
+    flex-shrink:0;
+  }
+  .review-author .name{font-weight:700;font-size:0.88rem;}
+  .review-author .when{font-size:0.76rem;color:var(--grey);}
+
+  /* ---------- Hours + Map ---------- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:40px;
+  }
+  @media (min-width:900px){
+    .info-grid{grid-template-columns:0.9fr 1.1fr;}
+  }
+  .hours-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:38px 34px;
+  }
+  .hours-card h3{font-size:1.3rem;margin-bottom:26px;display:flex;align-items:center;gap:10px;}
+  .hours-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row.today{color:var(--gold-soft);font-weight:700;}
+  .hours-row .day{color:var(--cream-dim);}
+  .hours-row.today .day{color:var(--gold-soft);}
+  .hours-row .closed{color:#9a6b6b;}
+
+  .contact-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:38px 34px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .contact-row{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+  }
+  .contact-row .ic{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--ink);
+    border:1px solid var(--line-gold);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    color:var(--gold);
+  }
+  .contact-row .ic svg{width:18px;height:18px;}
+  .contact-row .label{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey);margin-bottom:3px;}
+  .contact-row .val{font-weight:600;font-size:1.02rem;}
+  .contact-row a.val:hover{color:var(--gold);}
+
+  .social-row{
+    display:flex;
+    gap:12px;
+    margin-top:6px;
+  }
+  .social-btn{
+    width:42px;height:42px;
+    border-radius:50%;
+    border:1px solid var(--line-gold);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);
+    transition:background .2s ease,color .2s ease;
+  }
+  .social-btn:hover{background:var(--gold);color:var(--ink);}
+  .social-btn svg{width:18px;height:18px;}
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:linear-gradient(135deg, var(--charcoal), var(--ink));
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    text-align:center;
+    padding:100px 28px;
+  }
+  .cta-banner h2{
+    font-size:clamp(2rem,4.5vw,3rem);
+    margin:20px 0 20px;
+  }
+  .cta-banner p{color:var(--cream-dim);max-width:480px;margin:0 auto 36px;}
+  .cta-banner .btn{padding:16px 36px;font-size:0.95rem;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);
+    border-top:1px solid var(--line);
+    padding:60px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:40px;
+    margin-bottom:50px;
+  }
+  @media (min-width:760px){
+    .footer-grid{grid-template-columns:1.4fr 1fr 1fr;}
+  }
+  .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .footer-brand img{width:38px;height:38px;border-radius:50%;}
+  .footer-brand span{font-family:var(--display);font-size:1.15rem;}
+  .footer-col h4{
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  .footer-col a, .footer-col p{
+    display:block;
+    color:var(--grey);
+    font-size:0.92rem;
+    margin-bottom:11px;
+  }
+  .footer-col a:hover{color:var(--cream);}
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    justify-content:space-between;
+    font-size:0.8rem;
+    color:var(--grey);
+  }
+
+  /* Visible focus states */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#top" class="brand">
+      <img src="assets/logo.jpg" alt="Greg Salon logó">
+      <span>Greg Salon<span class="sub">For Men</span></span>
+    </a>
+    <nav class="links">
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#velemenyek">Vélemények</a>
+      <a href="#nyitvatartas">Nyitvatartás</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+    </nav>
+    <a href="tel:0646572456" class="btn nav-cta">Időpontfoglalás</a>
+    <button class="burger" id="burgerBtn" aria-label="Menü megnyitása" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Menü bezárása">&times;</button>
+  <a href="#szolgaltatasok" class="m-link">Szolgáltatások</a>
+  <a href="#galeria" class="m-link">Galéria</a>
+  <a href="#velemenyek" class="m-link">Vélemények</a>
+  <a href="#nyitvatartas" class="m-link">Nyitvatartás</a>
+  <a href="#kapcsolat" class="m-link">Kapcsolat</a>
+  <a href="tel:0646572456" class="btn">Hívj most</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="stars">★★★★★</span> 4,9 / 5 · 181 Google-vélemény
+        </div>
+        <h1>Borbélymesterség,<br><em>ahogy egy férfinak<br>kijár.</em></h1>
+        <p class="lead">Hajvágás, szakállápolás és klasszikus késes borotválás Miskolc belvárosában. Időpontra dolgozunk, nincs várakozás — csak precíz munka és egy jó kávé.</p>
+        <div class="hero-ctas">
+          <a href="tel:0646572456" class="btn">Időpontfoglalás · 06 46 572-456</a>
+          <a href="#szolgaltatasok" class="btn btn-outline">Árlista megtekintése</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            Arany János u. 9, Miskolc
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            H–P 8:00–20:00 · Szo 8:00–14:00
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-logo-ring"><img src="assets/logo.jpg" alt=""></div>
+          <div class="hero-card-title">Greg Salon</div>
+          <div class="hero-card-sub">Fodrászat · Borbély · Masszázs</div>
+
+          <div class="hero-stat-row"><span>Hajvágás</span><span>5.400 Ft-tól</span></div>
+          <div class="hero-stat-row"><span>Borotválás (klasszikus)</span><span>6.000 Ft</span></div>
+          <div class="hero-stat-row"><span>Szakáll igazítás</span><span>4.200 Ft-tól</span></div>
+
+          <div class="hero-open-tag"><span class="dot-live"></span> Most nyitva · 8:00–20:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES / PRICE LIST -->
+  <section id="szolgaltatasok">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Árlista</span>
+        <h2>Szolgáltatásaink</h2>
+        <div class="moustache-rule">
+          <svg viewBox="0 0 100 44"><path d="M50 14c4-9 14-13 22-9 6 3 7 10 2 13-3 2-7 1-8-2 3 1 5-1 4-3-2-3-7-2-10 1-3 3-4 8-1 11 5 5 15 4 21-1 5-4 8-10 8-10s1 10-6 16c-8 7-20 7-27 0-2-2-3-4-3-6-0 2-1 4-3 6-7 7-19 7-27 0-7-6-6-16-6-16s3 6 8 10c6 5 16 5 21 1 3-3 2-8-1-11-3-3-8-4-10-1-1 2 1 4 4 3-1 3-5 4-8 2-5-3-4-10 2-13 8-4 18 0 22 9z"/></svg>
+        </div>
+        <p>Érvényes 2026.02.01-jétől. Foglalj időpontot telefonon, és válassz a kategóriák között.</p>
+      </div>
+
+      <div class="services-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="fodraszat">Fodrászat</button>
+        <button class="tab-btn" data-tab="masszazs">Masszázs</button>
+        <button class="tab-btn" data-tab="kozmetika">Kozmetika</button>
+        <button class="tab-btn" data-tab="kezelesek">Kezelések</button>
+      </div>
+
+      <!-- Fodrászat -->
+      <div class="price-panel active" id="fodraszat">
+        <div class="price-grid">
+          <div class="price-row">
+            <div><span class="name">Hajvágás</span><span class="desc">mosás, vágás, finiselés</span></div>
+            <div class="price">5.400 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Gépelés</span><span class="desc">kizárólag géppel vágva</span></div>
+            <div class="price">3.800 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Kreatív hajvágás</span><span class="desc">extrém hajvágás, hajtetoválás</span></div>
+            <div class="price">7.200 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Borgépes átmenet</span></div>
+            <div class="price">5.500 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Gyermek hajvágás</span><span class="desc">mosás, vágás, finiselés</span></div>
+            <div class="price">4.800 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Hosszú hajvágás</span></div>
+            <div class="price">6.500 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Hajfestés</span></div>
+            <div class="price">5.500 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Borotválás</span><span class="desc">klasszikus, késes borotválás</span></div>
+            <div class="price">6.000 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Szakáll igazítás</span><span class="desc">és gépi igazítás</span></div>
+            <div class="price">4.200 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Szakáll festés</span></div>
+            <div class="price">5.500 Ft</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Masszázs -->
+      <div class="price-panel" id="masszazs">
+        <div class="price-grid">
+          <div class="price-row">
+            <div><span class="name">Frissítő-relax masszázs</span><span class="desc">30 perc</span></div>
+            <div class="price">6.500 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Frissítő-relax masszázs</span><span class="desc">60 perc</span></div>
+            <div class="price">9.000 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Frissítő-relax masszázs</span><span class="desc">90 perc</span></div>
+            <div class="price">11.000 Ft</div>
+          </div>
+          <div class="price-row">
+            <div><span class="name">Vákuum masszázs köpölyözéssel</span><span class="desc">60 perc</span></div>
+            <div class="price">9.000 Ft</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kozmetika -->
+      <div class="price-panel" id="kozmetika">
+        <div class="price-grid">
+          <div class="price-subhead">Gyantázás</div>
+          <div class="price-row"><div><span class="name">Szemöldök</span></div><div class="price">1.600 Ft</div></div>
+          <div class="price-row"><div><span class="name">Orr</span></div><div class="price">1.000 Ft</div></div>
+          <div class="price-row"><div><span class="name">Fül</span></div><div class="price">1.000 Ft</div></div>
+          <div class="price-row"><div><span class="name">Szakáll kontúr</span></div><div class="price">900 Ft</div></div>
+          <div class="price-row"><div><span class="name">Váll</span></div><div class="price">1.500 Ft</div></div>
+          <div class="price-row"><div><span class="name">Hát</span></div><div class="price">3.700 Ft</div></div>
+          <div class="price-row"><div><span class="name">Hónalj</span></div><div class="price">2.300 Ft</div></div>
+          <div class="price-row"><div><span class="name">Mellkas / has</span></div><div class="price">3.700 Ft</div></div>
+          <div class="price-row"><div><span class="name">Derék</span></div><div class="price">1.800 Ft</div></div>
+          <div class="price-row"><div><span class="name">Felkar / alkar + kézfej</span></div><div class="price">1.700 / 2.500 Ft</div></div>
+          <div class="price-row"><div><span class="name">Teljes kar</span></div><div class="price">3.700 Ft</div></div>
+          <div class="price-row"><div><span class="name">Láb térdig</span></div><div class="price">4.000 Ft</div></div>
+          <div class="price-row"><div><span class="name">Teljes láb</span></div><div class="price">6.000 Ft</div></div>
+        </div>
+      </div>
+
+      <!-- Kezelések -->
+      <div class="price-panel" id="kezelesek">
+        <div class="price-grid">
+          <div class="price-row"><div><span class="name">Arcmasszázs</span><span class="desc">20 perc</span></div><div class="price">3.500 Ft</div></div>
+          <div class="price-row"><div><span class="name">Arctisztítás</span></div><div class="price">8.000 Ft</div></div>
+          <div class="price-row"><div><span class="name">Háttisztítás</span></div><div class="price">4.200 Ft</div></div>
+          <div class="price-row"><div><span class="name">Hidroabrázió + masszázs</span></div><div class="price">4.600 Ft</div></div>
+          <div class="price-row"><div><span class="name">UH + szérum + masszázs</span></div><div class="price">5.300 Ft</div></div>
+          <div class="price-row"><div><span class="name">Arcvasalás + masszázs</span></div><div class="price">5.300 Ft</div></div>
+          <div class="price-row"><div><span class="name">Hidroabrázió + UH + masszázs</span></div><div class="price">5.500 Ft</div></div>
+          <div class="price-row"><div><span class="name">Hidroabrázió + arcvasalás</span></div><div class="price">6.800 Ft</div></div>
+          <div class="price-subhead">Prémium kezelések</div>
+          <div class="price-row"><div><span class="name">Arkana Eye Complex Care</span><span class="desc">szemkörnyéki kezelés</span></div><div class="price">8.500 Ft</div></div>
+          <div class="price-row"><div><span class="name">Bielenda Lift &amp; Glow</span><span class="desc">feszesítő, anti-ageing hatású</span></div><div class="price">13.500 Ft</div></div>
+        </div>
+      </div>
+
+      <p class="price-note">Az árak tájékoztató jellegűek, a végleges árról munkatársaink telefonon adnak felvilágosítást.</p>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section-light">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Miért mi</span>
+        <h2>Több mint hajvágás</h2>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <span class="num">Helyismeret</span>
+          <h3>Évek óta a belvárosban</h3>
+          <p>A miskolci férfiak generációi járnak hozzánk apától fiúig — a visszatérő vendégeink a legjobb bizonyíték.</p>
+        </div>
+        <div class="feature">
+          <span class="num">Pontosság</span>
+          <h3>Időpontra dolgozunk</h3>
+          <p>Nincs feleslegesen elvesztegetett idő a váróteremben. Foglalj telefonon, és pontban érkezhetsz.</p>
+        </div>
+        <div class="feature">
+          <span class="num">Teljes körű</span>
+          <h3>Fodrászat, borbély, masszázs, kozmetika</h3>
+          <p>Egy helyen minden, amire egy férfinak szüksége van — a hajvágástól a relax masszázsig.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (placeholder) -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Galéria</span>
+        <h2>Pillantás a szalonba</h2>
+      </div>
+
+      <div class="gallery-wrap">
+        <div class="moustache-rule">
+          <svg viewBox="0 0 100 44"><path d="M50 14c4-9 14-13 22-9 6 3 7 10 2 13-3 2-7 1-8-2 3 1 5-1 4-3-2-3-7-2-10 1-3 3-4 8-1 11 5 5 15 4 21-1 5-4 8-10 8-10s1 10-6 16c-8 7-20 7-27 0-2-2-3-4-3-6-0 2-1 4-3 6-7 7-19 7-27 0-7-6-6-16-6-16s3 6 8 10c6 5 16 5 21 1 3-3 2-8-1-11-3-3-8-4-10-1-1 2 1 4 4 3-1 3-5 4-8 2-5-3-4-10 2-13 8-4 18 0 22 9z"/></svg>
+        </div>
+        <div class="gallery-grid-preview">
+          <div class="ph-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg></div>
+          <div class="ph-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg></div>
+          <div class="ph-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg></div>
+          <div class="ph-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 17l-5-5-4 4-3-3-6 6"/></svg></div>
+        </div>
+        <h3>Képek hamarosan</h3>
+        <p>Most állítjuk össze a szalon és a friss hajvágások galériáját. Addig is kövess minket Instagramon és Facebookon a legújabb munkáinkért.</p>
+        <div class="social-row" style="justify-content:center;">
+          <a href="https://www.instagram.com/greg.salon/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.facebook.com/p/Greg-Salon-For-Men-100029060576452/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8v-1.9c0-.8.2-1.3 1.4-1.3h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H7.8v2.8H10V21h3.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="velemenyek" class="section-light">
+    <div class="container">
+      <div class="reviews-head">
+        <div>
+          <span class="eyebrow">Vendégeink mondták</span>
+          <h2 style="margin-top:18px;">Vélemények</h2>
+        </div>
+        <div class="rating-summary">
+          <div class="rating-num">4,9</div>
+          <div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-sub">181 Google-vélemény alapján</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-track">
+        <div class="review-card" style="background:#fff;border-color:#e7e0d2;">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" style="color:#5b5648;">„Három fiamat is ide hozom hajvágásra. A fogadtatás szívélyes, a hajvágás gyors, és a fiúk csinosan, finom illatú vaxolt hajjal távoznak. Nagyon jó fejek a fodrász srácok.”</p>
+          <div class="review-author">
+            <div class="review-avatar">T</div>
+            <div><div class="name" style="color:#1c1b1f;">Tünde Csilla Szabó</div><div class="when">Helyi idegenvezető · 4 éve</div></div>
+          </div>
+        </div>
+        <div class="review-card" style="background:#fff;border-color:#e7e0d2;">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" style="color:#5b5648;">„Kisfiam haját vágják rendszeresen itt. Tökéletesen meg vagyok elégedve. Nagyon kedvesen bánnak a kisfiammal. Csak ajánlani tudom!”</p>
+          <div class="review-author">
+            <div class="review-avatar">B</div>
+            <div><div class="name" style="color:#1c1b1f;">Bettina Zs.</div><div class="when">2 éve</div></div>
+          </div>
+        </div>
+        <div class="review-card" style="background:#fff;border-color:#e7e0d2;">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text" style="color:#5b5648;">„Nagyon kedvesek az ott dolgozók, és nagyon jól értenek a hajvágáshoz! Ugyanazt kaptam, mint amit kértem — szép a hely, és az árak is nagyon jók.”</p>
+          <div class="review-author">
+            <div class="review-avatar">P</div>
+            <div><div class="name" style="color:#1c1b1f;">Patrick Farago</div><div class="when">3 éve</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS + CONTACT -->
+  <section id="nyitvatartas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nyitvatartás &amp; elérhetőség</span>
+        <h2>Mikor és hol találsz ránk</h2>
+      </div>
+
+      <div class="info-grid">
+        <div class="hours-card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Nyitvatartás
+          </h3>
+          <div class="hours-row" data-day="1"><span class="day">Hétfő</span><span>8:00–20:00</span></div>
+          <div class="hours-row" data-day="2"><span class="day">Kedd</span><span>8:00–20:00</span></div>
+          <div class="hours-row" data-day="3"><span class="day">Szerda</span><span>8:00–20:00</span></div>
+          <div class="hours-row" data-day="4"><span class="day">Csütörtök</span><span>8:00–20:00</span></div>
+          <div class="hours-row" data-day="5"><span class="day">Péntek</span><span>8:00–20:00</span></div>
+          <div class="hours-row" data-day="6"><span class="day">Szombat</span><span>8:00–14:00</span></div>
+          <div class="hours-row" data-day="0"><span class="day">Vasárnap</span><span class="closed">Zárva</span></div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+            <div><div class="label">Cím</div><div class="val">Miskolc, Arany János u. 9, 3530</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.9a16 16 0 006 6l1.4-1.4a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg></div>
+            <div><div class="label">Telefon / Bejelentkezés</div><a class="val" href="tel:0646572456">06 46 572-456</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><div class="label">Nyitva most</div><div class="val" id="liveStatus">Betöltés…</div></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z" opacity="0"/><path d="M21 11.5a8.5 8.5 0 11-8.5-8.5"/><path d="M21 3l-9.5 9.5"/><path d="M14 3h7v7"/></svg></div>
+            <div>
+              <div class="label">Kövess minket</div>
+              <div class="social-row">
+                <a href="https://www.instagram.com/greg.salon/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+                </a>
+                <a href="https://www.facebook.com/p/Greg-Salon-For-Men-100029060576452/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8v-1.9c0-.8.2-1.3 1.4-1.3h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H7.8v2.8H10V21h3.5z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="kapcsolat">
+    <div class="moustache-rule">
+      <svg viewBox="0 0 100 44"><path d="M50 14c4-9 14-13 22-9 6 3 7 10 2 13-3 2-7 1-8-2 3 1 5-1 4-3-2-3-7-2-10 1-3 3-4 8-1 11 5 5 15 4 21-1 5-4 8-10 8-10s1 10-6 16c-8 7-20 7-27 0-2-2-3-4-3-6-0 2-1 4-3 6-7 7-19 7-27 0-7-6-6-16-6-16s3 6 8 10c6 5 16 5 21 1 3-3 2-8-1-11-3-3-8-4-10-1-1 2 1 4 4 3-1 3-5 4-8 2-5-3-4-10 2-13 8-4 18 0 22 9z"/></svg>
+    </div>
+    <span class="eyebrow" style="justify-content:center;">Foglalj most</span>
+    <h2>Készen állsz az új frizurára?</h2>
+    <p>Hívj minket, és válassz magadnak időpontot — a kávé már várja az asztalon.</p>
+    <a href="tel:0646572456" class="btn">06 46 572-456</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo.jpg" alt="Greg Salon logó">
+          <span>Greg Salon</span>
+        </div>
+        <p style="color:var(--grey);font-size:0.92rem;max-width:320px;">Férfi fodrászat, borbély, masszázs és kozmetika Miskolc belvárosában — minőség, amire generációk óta számíthatsz.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigáció</h4>
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#velemenyek">Vélemények</a>
+        <a href="#nyitvatartas">Nyitvatartás</a>
+      </div>
+      <div class="footer-col">
+        <h4>Elérhetőség</h4>
+        <a href="tel:0646572456">06 46 572-456</a>
+        <p>Arany János u. 9, Miskolc</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/greg.salon/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.facebook.com/p/Greg-Salon-For-Men-100029060576452/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" width="16" height="16"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8v-1.9c0-.8.2-1.3 1.4-1.3h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H7.8v2.8H10V21h3.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Greg Salon For Men. Minden jog fenntartva.</span>
+      <span>Miskolc, Arany János u. 9.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  function openMenu(){
+    mobileMenu.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    burger.style.visibility='hidden';
+    document.body.style.overflow='hidden';
+  }
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.style.visibility='visible';
+    document.body.style.overflow='';
+  }
+  burger.addEventListener('click', openMenu);
+  mobileClose.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Price tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.price-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Opening hours: highlight today + live status
+  (function(){
+    const rows = document.querySelectorAll('.hours-row');
+    const now = new Date();
+    const day = now.getDay(); // 0 = Sunday
+    const hour = now.getHours() + now.getMinutes()/60;
+
+    rows.forEach(r => {
+      if(parseInt(r.dataset.day,10) === day){ r.classList.add('today'); }
+    });
+
+    let isOpen = false;
+    if(day >= 1 && day <= 5){ isOpen = hour >= 8 && hour < 20; }
+    else if(day === 6){ isOpen = hour >= 8 && hour < 14; }
+
+    const statusEl = document.getElementById('liveStatus');
+    if(statusEl){
+      statusEl.textContent = isOpen ? 'Igen, nyitva vagyunk' : 'Most zárva vagyunk';
+      statusEl.style.color = isOpen ? '#8fcf7a' : '#c98b8b';
+    }
+
+    const heroTag = document.querySelector('.hero-open-tag');
+    if(heroTag){
+      if(isOpen){
+        heroTag.innerHTML = '<span class="dot-live"></span> Most nyitva';
+      } else {
+        heroTag.innerHTML = '<span class="dot-live" style="background:#c98b8b;animation:none;"></span> Most zárva';
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
